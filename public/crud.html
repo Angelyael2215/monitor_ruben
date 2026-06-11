@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CRUD Sistema</title>
+<style>
+body { font-family: Arial; background:#111; color:white; padding:20px; }
+h2 { color:#00ffcc; }
+table { width:100%; margin-bottom:20px; border-collapse: collapse; }
+td, th { border:1px solid #444; padding:8px; }
+button { padding:5px 10px; margin:3px; }
+input { margin:5px; }
+</style>
+</head>
+<body>
+
+<h1>CRUD COMPLETO - IMDB SYSTEM</h1>
+
+<!-- TITULOS -->
+<h2>Titulos</h2>
+
+<input id="id_titulo" placeholder="ID">
+<input id="tipo_titulo" placeholder="Tipo">
+<input id="titulo_principal" placeholder="Titulo">
+
+<button onclick="addTitulo()">Agregar</button>
+
+<table id="tablaTitulos"></table>
+
+<hr>
+
+<!-- PERSONAS -->
+<h2>Personas</h2>
+
+<input id="id_persona" placeholder="ID">
+<input id="nombre_persona" placeholder="Nombre">
+
+<button onclick="addPersona()">Agregar</button>
+
+<table id="tablaPersonas"></table>
+
+<script>
+async function loadTitulos() {
+  const res = await fetch('/titulos');
+  const data = await res.json();
+
+  let html = "<tr><th>ID</th><th>Tipo</th><th>Titulo</th><th>Acción</th></tr>";
+
+  data.forEach(t => {
+    html += `
+      <tr>
+        <td>${t.id_titulo}</td>
+        <td>${t.tipo_titulo}</td>
+        <td>${t.titulo_principal}</td>
+        <td><button onclick="deleteTitulo('${t.id_titulo}')">Borrar</button></td>
+      </tr>`;
+  });
+
+  document.getElementById('tablaTitulos').innerHTML = html;
+}
+
+async function addTitulo() {
+  await fetch('/titulos', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      id_titulo: id_titulo.value,
+      tipo_titulo: tipo_titulo.value,
+      titulo_principal: titulo_principal.value
+    })
+  });
+
+  loadTitulos();
+}
+
+async function deleteTitulo(id) {
+  await fetch('/titulos/' + id, { method: 'DELETE' });
+  loadTitulos();
+}
+
+/* PERSONAS */
+async function loadPersonas() {
+  const res = await fetch('/personas');
+  const data = await res.json();
+
+  let html = "<tr><th>ID</th><th>Nombre</th></tr>";
+
+  data.forEach(p => {
+    html += `<tr>
+      <td>${p.id_persona}</td>
+      <td>${p.nombre_completo}</td>
+    </tr>`;
+  });
+
+  document.getElementById('tablaPersonas').innerHTML = html;
+}
+
+async function addPersona() {
+  await fetch('/personas', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      id_persona: id_persona.value,
+      nombre_completo: nombre_persona.value
+    })
+  });
+
+  loadPersonas();
+}
+
+loadTitulos();
+loadPersonas();
+</script>
+
+</body>
+</html>

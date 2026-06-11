@@ -1,0 +1,235 @@
+body{
+    font-family: arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+header{
+    background: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+nav {
+    background-color: #333;
+    padding: 1rem;
+    position: relative;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+nav ul li {
+    display: inline;
+    transform: translateY(13px);
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+}
+
+nav ul li a:hover {
+    background-color: #555;
+    border-radius: 4px;
+    color: #2c6da3;
+}
+
+/* Ícono de menú hamburguesa */
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Ocultamos el checkbox */
+#menu-toggle {
+    display: none;
+}
+
+/* Responsive: cuando la pantalla es menor a 768px */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        background-color: #333;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 1rem 0;
+        align-items: center;       /* Centra los elementos horizontalmente */
+        gap: 1rem; 
+    }
+
+    nav ul img {
+        margin-bottom: 1rem;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    #menu-toggle:checked + .menu-icon + ul {
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 0.5rem 0;
+        text-align: center;
+    }
+}
+
+h1{
+    text-align: center;
+    font-size: 50px;
+    text-shadow:  2px 4px rgba(0, 0, 0, 0.3);
+}
+main{
+    padding: 20px;
+}
+.projects{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.project{
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 10px;
+    padding: 10px;
+    text-align: center;
+    width: calc(33.33% - 20px);
+    box-sizing: border-box;
+    transition: transform 0.3s, box-shadow 0.3;
+}
+.project h2{
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+.project p{
+    color: #777;
+}
+.project img{
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+.project img:hover{
+    transform: scale(1.1);
+}
+footer{
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: #fff;
+    position: relative;
+    bottom: 0;
+}
+
+
+#listamenu >li{
+    position: relative;
+    display: inline-block;
+    height: 35px;
+    padding: 15px 10px 0px 10px;
+    margin-right: 50px;
+}
+
+#listamenu li > ul{
+    display: none;
+    position: absolute;
+    top: 50px;
+    left: 0px;
+    background-color: aqua;
+    box-shadow: 3px 3px 5px rgb(100, 100, 100,0.7); 
+    border-radius: 0px 0px 5px 5px;
+    list-style: none;
+    z-index: 1000;
+}
+#listamenu li > ul > li{
+    width: 100px;
+    height: 35px;
+    padding-top: 15px;
+    padding-left: 5px;
+}
+#listamenu li:hover ul{
+    display: block;
+} 
+#listamenu a{
+    font: bold 18px arial, sans-serif;
+    color: #3a42af;
+    text-decoration: none;
+}
+strong{
+    float: right;
+}
+
+.caja {
+    display: flex;
+    align-items: center; /* Alinea verticalmente */
+    border: 2px solid #333;    /* Borde de la caja */
+    padding: 20px;
+    border-radius: 8px;        /* Bordes redondeados */
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2); /* Sombra de la caja */
+    margin: 20px;              /* Separación externa */
+    background-image: url('lobo.jfif');
+}
+.imagen {
+    max-width: 400px; /* Ajusta el tamaño de la imagen */
+    margin-right: 40px; /* Espacio entre la imagen y el texto */
+}
+.texto {
+    max-width: 850px; /* Ajusta el ancho del texto si es necesario */
+    text-align: justify;
+    font-size: 30px;
+}
+.sub-caja{
+    width: 550px;
+    margin: 0 auto;
+}
+form {
+    max-width: 600px;
+    padding: 1%;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.644);
+    text-align: center;
+}
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 25px;   /*tamaño de los label que estan arriba de los campos*/
+}  
+input, select, textarea, button {
+    width: 250px;  /*es para hacer los recuadros mas grandes*/
+    padding: 10px;    /*es para la anchura de los recuadros*/
+    margin-bottom: 25px;  /*distancia entre campos*/
+    border: 1px solid #ccc;
+    border-radius: 8px; /*son la orillas del campo de texto*/
+    box-sizing: border-box;
+}
+
+.a1{
+    text-decoration: none;
+    cursor: pointer;
+    color: #2c6da3;
+    position: relative;
+    top: -20px;
+
+}
+.a2{
+    text-decoration: none;
+    color: rgb(160, 147, 95);
+}
+

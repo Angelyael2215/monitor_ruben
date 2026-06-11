@@ -1,0 +1,201 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 10px;
+  background-color: #f9f9f9;
+}
+
+h1 {
+  text-align: center;
+  padding: 20px;
+  background: #333;
+  color: wheat;
+  font-size: 45px;
+  position: relative;
+  bottom: 0;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 40px;
+}
+
+/* Contenedor principal que junta los estados y la gráfica en fila */
+.caja-padre {
+  display: flex;
+  flex-wrap: wrap; /* Permite que se acomode en pantallas pequeñas */
+  gap: 25px;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #333;
+}
+
+/* Contenedor que agrupa las dos cajas de estado y controles en columna */
+.contenedores-estado {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+}
+
+/* Contenedor para los dos estados (contenedor y mongo) en fila */
+.contenedor1 {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Estilo para las cajas de estado */
+.estados,
+.estados-mongo {
+  width: 180px;
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  height: 100px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* Caja de controles debajo de los estados */
+.control-box {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+  height: 200px;
+  box-sizing: border-box;
+  margin-bottom: 40px;
+}
+
+h3 {
+  color: green;
+  font-size: 25px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.estado {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.ok {
+  color: green;
+}
+
+.fail {
+  color: red;
+}
+
+button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#controlRespuesta {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* Contenedor gráfico a la derecha */
+.grafica-container {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* Canvas del gráfico ajustado */
+#lineChart {
+  max-width: 100%;
+  height: 250px;
+}
+
+/* Datos adicionales debajo del gráfico */
+.datos-adicionales {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: 16px;
+  font-weight: bold;
+  flex-wrap: wrap;
+}
+
+.dato {
+  background: #e7e7e7;
+  padding: 10px 15px;
+  border-radius: 6px;
+  width: 100px;
+  text-align: center;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+  margin: 5px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #333;
+  color: #fff;
+  position: relative;
+  bottom: 0;
+}
+
+.a2 {
+  text-decoration: none;
+  color: rgb(160, 147, 95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .caja-padre {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contenedores-estado,
+  .grafica-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contenedor1 {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .estados,
+  .estados-mongo {
+    width: 90%;
+  }
+
+  .control-box {
+    width: 100%;
+  }
+
+  .datos-adicionales {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dato {
+    width: auto;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "bd_docker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "concurrently \"docker-compose up\" \"node server.js\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dockerode": "^4.0.7",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "mssql": "^10.0.1",
+    "open": "^10.1.2",
+    "ping": "^0.4.4",
+    "systeminformation": "^5.27.6"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

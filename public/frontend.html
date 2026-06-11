@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="monitor.png">
+    <title>Monitor</title>
+    <link rel="stylesheet"  href="frontend.css">
+</head>
+<body>
+    <nav>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul>
+        <img src="sin fondo.png" width="60px" height="60px">
+        <li><a href="#">MERCANCIA</a></li>
+        <li><a href="#">SAGAS</a></li>
+        <li><a href="formulariopag.html">REGISTRO</a></li>
+        <li><a href="login.html">INGRESAR</a></li>
+    </ul>
+</nav>
+    <H1>MONITOR MONGO DB</H1>
+     <div class="caja">
+        <div class="sub-caja">
+        <!-- ...existing code... -->
+<form action="/login" method="post">
+    <h1>LOGIN</h1>
+    <h2>bienvenido</h2>
+    <hr>
+    <label for="username">Usuario:</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Contraseña:</label>
+    <input type="password" id="password" name="password" required>
+    <p><input type="submit" value="INGRESAR" style="font-size: 25px; padding: 10px 15px;" ></p>
+    <a href="registro.html" class="a1"><p>Crear cuenta</p></a>
+</form>
+<script>
+fetch('/login', {
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({ username, password })
+})
+.then(r => r.json())
+.then(data => {
+
+  if(data.error){
+    alert(data.error);
+    return;
+  }
+
+  localStorage.setItem('user', JSON.stringify(data));
+  window.location.href="/dashboard.html";
+});
+</script>
+<!-- ...existing code... -->
+        </div>
+    </div>
+    <footer>
+        <address>Utvam, Tizayuca Hidalgo</address>
+        <small>&copy; Derechos reservados a <a href="http://serviciosescolares.utvam.edu.mx/sistema/alumno/" class="a2">Angel Yael</small>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+cat << 'EOF' > .gitignore
+node_modules/
+.env
+.gitignore.save
+
+# Bloquear bases de datos completas
+mongodb/
+sqlserver/
+
+# Extensiones sueltas por si acaso
+*.mdf
+*.ldf
+*.ndf
+*.xel
+*.trc
+*.tsv
+EOF
