@@ -16,7 +16,7 @@ input { margin:5px; }
 
 <h1>CRUD COMPLETO - IMDB SYSTEM</h1>
 
-<!-- TITULOS -->
+
 <h2>Titulos</h2>
 
 <input id="id_titulo" placeholder="ID">
@@ -29,7 +29,7 @@ input { margin:5px; }
 
 <hr>
 
-<!-- PERSONAS -->
+
 <h2>Personas</h2>
 
 <input id="id_persona" placeholder="ID">
@@ -78,7 +78,7 @@ async function deleteTitulo(id) {
   loadTitulos();
 }
 
-/* PERSONAS */
+
 async function loadPersonas() {
   const res = await fetch('/personas');
   const data = await res.json();

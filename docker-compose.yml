@@ -1,5 +1,7 @@
 version: '3.8'
+
 services:
+
   sqlserver-db:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: sqlserver_imdb
@@ -21,9 +23,71 @@ services:
           memory: 2G
     volumes:
       - ./shared:/shared
-      # Agregamos estas dos líneas clave para mapear tus datos reales:
       - ./sqlserver/data/:/var/opt/mssql/data/
       - ./sqlserver/log/:/var/opt/mssql/log/
+
+  # 2. MONGODB
+  mongodb-db:
+    image: mongo:latest
+    container_name: mongo_monitor
+    restart: "no"
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: MongoPassword123!
+    networks:
+      imdb_net:
+        ipv4_address: 10.10.0.4
+    volumes:
+      - ./mongodb/data:/data/db
+
+  # 3. MYSQL
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql_monitor
+    restart: "no"
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: MysqlPassword123!
+      MYSQL_DATABASE: imdb_mysql
+    networks:
+      imdb_net:
+        ipv4_address: 10.10.0.5
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+
+  # 4. POSTGRESQL
+  postgres-db:
+    image: postgres:15
+    container_name: postgres_monitor
+    restart: "no"
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: PostgresPassword123!
+      POSTGRES_DB: imdb_postgres
+    networks:
+      imdb_net:
+        ipv4_address: 10.10.0.6
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+
+  # 5. CASSANDRA
+  cassandra-db:
+    image: cassandra:latest
+    container_name: cassandra_monitor
+    restart: "no"
+    ports:
+      - "9042:9042"
+    networks:
+      imdb_net:
+        ipv4_address: 10.10.0.7
+    volumes:
+      - ./cassandra/data:/var/lib/cassandra
+
 networks:
   imdb_net:
     driver: bridge

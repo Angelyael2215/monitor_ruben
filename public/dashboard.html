@@ -23,6 +23,10 @@
   .status-row { display: flex; align-items: center; margin: 8px 0; font-size: 1em; }
   .action-group { background: #2d3748; padding: 10px; margin: 5px 0; border-radius: 6px; }
   .usuario-actual-banner { font-size: 1.1em; color: #f43f5e; margin-bottom: 10px; font-weight: bold; background: #1e293b; padding: 5px; border-radius: 4px; border: 1px dashed #ef4444; text-align: center; }
+  .sgbd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 10px; }
+  .sgbd-card { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; text-align: center; }
+  .status-online { color: #10b981; font-weight: bold; }
+  .status-offline { color: #ef4444; font-weight: bold; }
 </style>
 </head>
 
@@ -34,6 +38,37 @@
 
 <div class="card">
   CPU: <span id="cpu">0</span>% | RAM: <span id="ram">0</span>% | PING: <span id="ping">0</span>ms
+</div>
+
+<div class="card">
+  <h2>ESTADO GLOBAL DE MANEJADORES (SGBD)</h2>
+  <div class="sgbd-grid">
+    <div class="sgbd-card">
+      <h3>SQL Server</h3>
+      <p id="status-sqlserver" class="status-offline">Cargando...</p>
+      <small id="time-sqlserver">-</small>
+    </div>
+    <div class="sgbd-card">
+      <h3>MongoDB</h3>
+      <p id="status-mongodb" class="status-offline">Cargando...</p>
+      <small id="time-mongodb">-</small>
+    </div>
+    <div class="sgbd-card">
+      <h3>MySQL</h3>
+      <p id="status-mysql" class="status-offline">Cargando...</p>
+      <small id="time-mysql">-</small>
+    </div>
+    <div class="sgbd-card">
+      <h3>PostgreSQL</h3>
+      <p id="status-postgres" class="status-offline">Cargando...</p>
+      <small id="time-postgres">-</small>
+    </div>
+    <div class="sgbd-card">
+      <h3>Cassandra</h3>
+      <p id="status-cassandra" class="status-offline">Cargando...</p>
+      <small id="time-cassandra">-</small>
+    </div>
+  </div>
 </div>
 
 <div class="card">
@@ -270,6 +305,30 @@ async function status(){
     document.getElementById('ping').innerText = d.ping;
   } catch(e) {}
 }
+
+async function checkSGBDStatus(){
+  try {
+    const r = await fetch('/api/status-sgbd');
+    const data = await r.json();
+    
+    const motores = ['sqlserver', 'mongodb', 'mysql', 'postgres', 'cassandra'];
+    motores.forEach(m => {
+      const el = document.getElementById(`status-${m}`);
+      const timeEl = document.getElementById(`time-${m}`);
+      
+      if(data[m].status === "ONLINE") {
+        el.textContent = "ONLINE";
+        el.className = "status-online";
+        timeEl.textContent = `Latencia: ${data[m].time} ms`;
+      } else {
+        el.textContent = "OFFLINE";
+        el.className = "status-offline";
+        timeEl.textContent = data[m].error ? "Error de Firma/Red" : "Desconectado";
+      }
+    });
+  } catch(e) {}
+}
+
 async function startDocker(){ await fetch('/docker/start',{method:'POST'}); }
 async function stopDocker(){ await fetch('/docker/stop',{method:'POST'}); }
 async function restartDocker(){ await fetch('/docker/restart',{method:'POST'}); }
@@ -303,10 +362,14 @@ async function createTitulo(){
   loadTitulos();
 }
 
+
 status();
 dockerStatus();
-setInterval(status,3000);
-setInterval(dockerStatus,3000);
+checkSGBDStatus();
+
+setInterval(status, 3000);
+setInterval(dockerStatus, 3000);
+setInterval(checkSGBDStatus, 4000); 
 </script>
 </body>
 </html>
