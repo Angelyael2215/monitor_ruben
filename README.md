@@ -1,4 +1,7 @@
-# Monitor de Bases de Datos
+# Monitor de Bases de Datos equipo 2 
+angelyael ortiz santiago
+Sanchez Pacheco Eunice
+Cruz Anaya Dulce Elena
 
 Este proyecto ofrece un monitor de estado para varios sistemas gestores de bases de datos (SQL Server, MongoDB, MySQL, PostgreSQL y Cassandra) con un servidor Node.js y contenedores Docker.
 
